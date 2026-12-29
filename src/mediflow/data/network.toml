@@ -1,0 +1,155 @@
+# The simulated network. Every hospital here is made up. Coordinates are approximate
+# town centres around Kumasi, used only for travel distances. Bed counts, occupancy,
+# travel costs and shock sizes are assumptions, not figures from any real facility.
+
+[simulation]
+start = 2024-01-01
+end = 2026-11-30
+seed = 2026
+# Relative admissions, Monday to Sunday.
+weekday_weights = [1.12, 1.08, 1.05, 1.02, 0.98, 0.88, 0.87]
+# Day of the year when admissions peak (1 July, in the rainy season).
+season_peak_day = 182
+
+[oxygen]
+# WHO planning rates: 10 L/min severe, 30 L/min critical.
+ward_respiratory_lpm = 10.0
+icu_respiratory_lpm = 30.0
+# Assumption: ICU patients without a respiratory diagnosis need a lower flow.
+icu_other_lpm = 5.0
+# Gas held by one full J-size cylinder.
+cylinder_litres = 6800.0
+# Storage holds this many days of typical use, refilled on Mondays (0) and Thursdays (3).
+storage_days = 5.0
+delivery_weekdays = [0, 3]
+
+[travel]
+# Straight-line distance times this factor approximates road distance.
+road_factor = 1.3
+speed_kmh = 45.0
+fixed_cost_ghs = 150.0
+cost_per_km_ghs = 8.0
+
+[[hospitals]]
+id = "adinkra"
+name = "Adinkra Teaching Hospital"
+town = "Kumasi"
+lat = 6.69
+lon = -1.62
+beds = 400
+icu_beds = 20
+bed_occupancy = 0.82
+icu_occupancy = 0.75
+seasonal_amplitude = 0.08
+synthea_seed = 101
+synthea_population = 2000
+
+[[hospitals]]
+id = "sankofa"
+name = "Sankofa Regional Hospital"
+town = "Obuasi"
+lat = 6.20
+lon = -1.67
+beds = 220
+icu_beds = 12
+bed_occupancy = 0.78
+icu_occupancy = 0.70
+seasonal_amplitude = 0.10
+synthea_seed = 102
+synthea_population = 1600
+
+[[hospitals]]
+id = "akoma"
+name = "Akoma Municipal Hospital"
+town = "Konongo"
+lat = 6.62
+lon = -1.21
+beds = 140
+icu_beds = 8
+bed_occupancy = 0.74
+icu_occupancy = 0.65
+seasonal_amplitude = 0.12
+synthea_seed = 103
+synthea_population = 1400
+
+[[hospitals]]
+id = "dwennimmen"
+name = "Dwennimmen Municipal Hospital"
+town = "Mampong"
+lat = 7.06
+lon = -1.40
+beds = 120
+icu_beds = 6
+bed_occupancy = 0.72
+icu_occupancy = 0.65
+seasonal_amplitude = 0.12
+synthea_seed = 104
+synthea_population = 1200
+
+[[hospitals]]
+id = "nyansapo"
+name = "Nyansapo District Hospital"
+town = "Ejisu"
+lat = 6.72
+lon = -1.47
+beds = 100
+icu_beds = 4
+bed_occupancy = 0.70
+icu_occupancy = 0.60
+seasonal_amplitude = 0.14
+synthea_seed = 105
+synthea_population = 1200
+
+[[hospitals]]
+id = "funtumfunefu"
+name = "Funtumfunefu District Hospital"
+town = "Bekwai"
+lat = 6.45
+lon = -1.58
+beds = 90
+icu_beds = 4
+bed_occupancy = 0.68
+icu_occupancy = 0.60
+seasonal_amplitude = 0.14
+synthea_seed = 106
+synthea_population = 1200
+
+# Shocks multiply admissions along a bell curve centred on `peak`; `width_days` is its
+# standard deviation. Leave out `hospitals` to hit the whole network.
+
+[[shocks]]
+name = "2024 flu season"
+peak = 2024-06-20
+width_days = 18
+respiratory = 1.7
+other = 1.03
+
+[[shocks]]
+name = "2025 flu season"
+peak = 2025-06-08
+width_days = 21
+respiratory = 2.1
+other = 1.05
+
+[[shocks]]
+name = "2026 flu season"
+peak = 2026-06-27
+width_days = 16
+respiratory = 1.8
+other = 1.03
+
+[[shocks]]
+name = "Mampong respiratory outbreak"
+hospitals = ["dwennimmen"]
+peak = 2025-02-15
+width_days = 9
+respiratory = 4.0
+other = 1.1
+
+[[shocks]]
+name = "Obuasi respiratory outbreak"
+hospitals = ["sankofa", "funtumfunefu"]
+peak = 2026-02-20
+width_days = 10
+respiratory = 3.5
+other = 1.1
