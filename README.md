@@ -24,7 +24,7 @@ uv run pytest
 ```
 
 The first build takes about 7 minutes on 4 cores. Later builds reuse Synthea's output and
-take seconds. The same settings always give the same data.
+take seconds, and give identical files for the same settings.
 
 ## How the data is made
 
