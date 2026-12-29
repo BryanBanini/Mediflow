@@ -1,0 +1,19 @@
+# Generated and downloaded data never goes in the repo
+/data/
+*.parquet
+*.jar
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
